@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FactBot - AI Fact Checker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Add Prism.js for code syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.1.0/showdown.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <h1>FactBot</h1>
+            </div>
+            <nav class="top-nav">
+                <button class="nav-btn active" data-tab="chat">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>Chat</span>
+                </button>
+                <button class="nav-btn" data-tab="history">
+                    <i class="fas fa-history"></i>
+                    <span>History</span>
+                </button>
+                <button class="nav-btn" data-tab="about">
+                    <i class="fas fa-info-circle"></i>
+                    <span>About</span>
+                </button>
+            </nav>
+            <div class="actions">
+                <button class="theme-toggle" title="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="content-area">
+            <!-- Chat Panel -->
+            <div id="chat-view" class="tab-view active">
+                <div class="chat-header">
+                    <div class="title">
+                        <h2>Fact Checking Assistant</h2>
+                        <p>Share any statement for verification</p>
+                    </div>
+                    <div class="chat-actions">
+                        <button id="clear-chat" class="action-button" title="Clear conversation">
+                            <i class="fas fa-trash-alt"></i>
+                            <span>Clear</span>
+                        </button>
+                        <button class="action-button" title="Copy conversation">
+                            <i class="fas fa-copy"></i>
+                            <span>Copy</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="chat-container" class="chat-container">
+                    <!-- Chat messages will be added here by JavaScript -->
+                </div>
+
+                <div class="input-area">
+                    <form id="chat-form">
+                        <div class="input-container">
+                            <textarea 
+                                id="chat-input" 
+                                placeholder="Enter a statement to fact check..." 
+                                rows="1"
+                                required
+                            ></textarea>
+                            <button type="submit" class="send-button">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="input-footer">
+                            <p>Powered by Gemini AI — Statements are processed for fact-checking</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- History Panel -->
+            <div id="history-view" class="tab-view">
+                <div class="view-header">
+                    <div class="title">
+                        <h2>Conversation History</h2>
+                        <p>Your previous chats are saved here</p>
+                    </div>
+                    <div class="view-actions">
+                        <button id="clear-history" class="action-button" title="Clear all history">
+                            <i class="fas fa-trash"></i>
+                            <span>Clear All</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="history-container" class="history-container">
+                    <!-- History will be added here by JavaScript -->
+                    <div class="empty-state">
+                        <i class="fas fa-history"></i>
+                        <h3>No conversation history yet</h3>
+                        <p>Your previous conversations will appear here</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- About Panel -->
+            <div id="about-view" class="tab-view">
+                <div class="view-header">
+                    <div class="title">
+                        <h2>About FactBot</h2>
+                        <p>Your AI-powered fact-checking companion</p>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <div class="about-section">
+                        <h3>What is FactBot?</h3>
+                        <p>FactBot is an AI-powered fact-checking assistant that uses Google's Gemini AI to verify the accuracy of statements. Simply enter any claim or statement, and FactBot will analyze it, providing a verdict along with supporting evidence and explanations.</p>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h3>How it works</h3>
+                        <p>When you submit a statement, FactBot sends it to the Gemini AI model, which analyzes the content against its knowledge base and provides an assessment including:</p>
+                        <ul>
+                            <li><strong>Verdict:</strong> Whether the statement is TRUE, FALSE, PARTLY TRUE, or needs more context</li>
+                            <li><strong>Explanation:</strong> A detailed breakdown of why the verdict was reached</li>
+                            <li><strong>Evidence:</strong> Supporting facts and references where available</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h3>Privacy</h3>
+                        <p>Your conversations are stored locally in your browser only. You can clear this data at any time using the "Clear All" button in the History tab.</p>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h3>Credits</h3>
+                        <p>FactBot is powered by Google's Gemini AI. Icons by FontAwesome, UI design inspired by modern chat interfaces.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
